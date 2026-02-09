@@ -520,4 +520,7 @@ struct lua_Debug {
 ******************************************************************************/
 
 
+/* Lua internals exposed to API. */
+LUA_API void (doREPL) (lua_State *L);
+
 #endif

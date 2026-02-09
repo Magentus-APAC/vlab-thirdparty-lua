@@ -111,7 +111,8 @@ o:	$(ALL_O)
 
 a:	$(ALL_A)
 
-$(CORE_T): $(CORE_O) $(AUX_O) $(LIB_O)
+$(CORE_T): $(CORE_O) $(AUX_O) $(LIB_O) $(LUA_O)
+	strip --strip-symbol=main $(LUA_O)  # Avoid conflicting with user of this lib's main.
 	$(AR) $@ $?
 	$(RANLIB) $@
 
